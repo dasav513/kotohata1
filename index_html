@@ -1,0 +1,312 @@
+Нижче — готові файли для розміщення сайту притулку «Котохата» на GitHub Pages. Скопіюй кожен файл у відповідний файл у репозиторії (index.html, assets/style.css, assets/scripts.js) або скачай як окремі файли.
+
+---
+
+## Файлова структура
+
+```
+kotohata/
+├─ index.html
+├─ assets/
+│  ├─ style.css
+│  └─ scripts.js
+└─ README.md
+```
+
+---
+
+### `index.html`
+```html
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Котохата — притулок для тварин, Київ</title>
+  <meta name="description" content="Офіційний сайт притулку "Котохата" у м. Київ — каталог тварин, як допомогти, контакти.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐾</div>
+        <div>
+          <h1>Котохата</h1>
+          <p class="tag">Притулок для тварин — Київ</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#home">Головна</a>
+        <a href="#animals">Тварини</a>
+        <a href="#help">Як допомогти</a>
+        <a href="#about">Про нас</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <h2>Знайди друга. Врятуй життя.</h2>
+      <p>Котохата — притулок у Києві, де кожна тварина отримує шанс на дім. Дивись каталог, знайомся з історіями та дізнавайся, як допомогти.</p>
+      <p class="hero-cta">
+        <a class="btn" href="#animals">Переглянути тварин</a>
+        <a class="btn ghost" href="#help">Як допомогти</a>
+      </p>
+    </section>
+
+    <section id="animals" class="container section">
+      <h3>Тварини, що шукають дім</h3>
+      <p class="lead">Нижче — кілька прикладів. Клікни на картку, щоб побачити деталі.</p>
+      <div class="grid" id="animals-list">
+        <!-- Карточки тварин (прикладні дані) -->
+        <article class="card" data-name="Мурчик" data-age="2 роки" data-sex="Кіт" data-desc="Дружній, привчений до лотка, любить людей." data-img="https://placekitten.com/400/300">
+          <img alt="Мурчик" src="https://placekitten.com/400/300">
+          <div class="card-body">
+            <h4>Мурчик</h4>
+            <p class="meta">2 роки • Кіт</p>
+            <button class="btn small" onclick="openModal(this.closest('.card'))">Деталі</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="Рудик" data-age="1 рік" data-sex="Кіт" data-desc="Активний, грайливий, потребує дому з простором для ігор." data-img="https://placekitten.com/401/300">
+          <img alt="Рудик" src="https://placekitten.com/401/300">
+          <div class="card-body">
+            <h4>Рудик</h4>
+            <p class="meta">1 рік • Кіт</p>
+            <button class="btn small" onclick="openModal(this.closest('.card'))">Деталі</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="Соня" data-age="3 роки" data-sex="Кішка" data-desc="Тиха та лагідна, ідеальна для сім'ї." data-img="https://placekitten.com/402/300">
+          <img alt="Соня" src="https://placekitten.com/402/300">
+          <div class="card-body">
+            <h4>Соня</h4>
+            <p class="meta">3 роки • Кішка</p>
+            <button class="btn small" onclick="openModal(this.closest('.card'))">Деталі</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="help" class="container section">
+      <h3>Як допомогти</h3>
+      <div class="split">
+        <div>
+          <h4>Пожертвувати</h4>
+          <p>Поширені способи: банківський переказ, Monobank, PayPal. Якщо хочеш — додай повідомлення у платіж.</p>
+          <ul>
+            <li>Monobank: <strong>&lt;номер_рахунку_тут&gt;</strong></li>
+            <li>PayPal: <strong>&lt;email@paypal&gt;</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Волонтерство</h4>
+          <p>Потрібні помічники з догляду, прогулянок, прибирання та фотографії тварин.</p>
+          <p><a class="btn" href="#contacts">Зв'язатися</a></p>
+        </div>
+      </div>
+
+      <div class="donation-note">Примітка: для реальних платіжних даних заміни місця-заповнювачі на дійсні реквізити.</div>
+    </section>
+
+    <section id="about" class="container section">
+      <h3>Про притулок</h3>
+      <p>Котохата — невеликий притулок у Києві, створений для порятунку та соціалізації безпритульних котів. Ми забезпечуємо базовий медичний догляд, стерилізацію та пошук нових родин.</p>
+      <ul>
+        <li>Рік заснування: 2025 (приклад)</li>
+        <li>Місія: Збереження життя та пошук дому для кожної тварини</li>
+      </ul>
+    </section>
+
+    <section id="contacts" class="container section">
+      <h3>Контакти</h3>
+      <p>Якщо хочеш взяти тварину або допомогти — зв'яжися з нами:</p>
+      <address>
+        <strong>Котохата</strong><br>
+        Київ, Україна<br>
+        Телефон: <a href="tel:+380XXXXXXXXX">+380 XX XXX XXXX</a><br>
+        Email: <a href="mailto:info@kotohata.example">info@kotohata.example</a>
+      </address>
+
+      <h4>Форма зв'язку</h4>
+      <form id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <input name="name" placeholder="Ім'я" required>
+          <input name="email" type="email" placeholder="Електронна пошта" required>
+        </div>
+        <textarea name="message" placeholder="Повідомлення" required></textarea>
+        <div class="form-row form-actions">
+          <button class="btn" type="submit">Відправити</button>
+          <button class="btn ghost" type="reset">Очистити</button>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Котохата — Притулок для тварин, Київ. Усі права захищені.</p>
+      <p class="small">Цей сайт — статичний приклад. Для реальної роботи форм і платежів потрібно підключити бекенд або сервіси обробки платежів.</p>
+    </div>
+  </footer>
+
+  <!-- Модальне вікно для деталей тварини -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Закрити" onclick="closeModal()">×</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Змінюється скриптом -->
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/scripts.js"></script>
+</body>
+</html>
+```
+
+---
+
+### `assets/style.css`
+```css
+:root{
+  --brown:#7a4f34; /* основний коричневий */
+  --light:#fff;
+  --muted:#f6f3f1;
+  --text:#2b2b2b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0;color:var(--text);background:var(--muted)}
+.container{max-width:1000px;margin:0 auto;padding:24px}
+.header-inner{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-size:28px}
+.site-header{background:var(--light);border-bottom:1px solid #eee}
+.site-header h1{margin:0;font-size:20px;color:var(--brown)}
+.site-header .tag{margin:0;font-size:12px;color:#666}
+.nav a{margin-left:14px;color:var(--brown);text-decoration:none;font-weight:600}
+.hero{padding:48px 24px;text-align:left}
+.hero h2{margin:0 0 8px;font-size:28px;color:var(--brown)}
+.hero p{margin:0 0 12px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--brown);color:var(--light);text-decoration:none;border:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--brown)}
+.section{background:var(--light);margin:18px 0;padding:18px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-body{padding:12px}
+.card h4{margin:0 0 6px}
+.meta{margin:0;color:#666;font-size:13px}
+.split{display:flex;gap:20px}
+.split > div{flex:1}
+.donation-note{margin-top:8px;font-size:13px;color:#7a4f34}
+footer.site-footer{padding:18px 24px;text-align:center;font-size:14px}
+.small{font-size:12px;color:#666}
+.form-row{display:flex;gap:10px}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+textarea{min-height:100px}
+.form-actions{margin-top:8px}
+.btn.small{padding:6px 10px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--light);padding:18px;border-radius:10px;max-width:640px;width:100%;position:relative}
+.modal-close{position:absolute;right:10px;top:8px;border:none;background:transparent;font-size:24px;cursor:pointer}
+@media(max-width:700px){.split{flex-direction:column}.nav{display:none}.hero{text-align:center}}
+```
+
+---
+
+### `assets/scripts.js`
+```js
+// Простий скрипт для показу деталей тварини та обробки форми (статично)
+function openModal(card){
+  const name = card.dataset.name || '';
+  const age = card.dataset.age || '';
+  const sex = card.dataset.sex || '';
+  const desc = card.dataset.desc || '';
+  const img = card.dataset.img || '';
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <img src="${img}" alt="${name}" style="max-width:240px;width:100%;height:auto;border-radius:8px;object-fit:cover">
+      <div>
+        <h3>${name}</h3>
+        <p class="meta">${age} • ${sex}</p>
+        <p>${desc}</p>
+        <p><strong>Зацікавилися?</strong> Напишіть нам через форму контакту або зателефонуйте.</p>
+      </div>
+    </div>
+  `;
+  const modal = document.getElementById('modal');
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  const modal = document.getElementById('modal');
+  modal.setAttribute('aria-hidden','true');
+}
+// Закрити модальне при кліку поза контентом
+window.addEventListener('click', (e)=>{
+  const modal = document.getElementById('modal');
+  if(e.target === modal) closeModal();
+});
+
+// Обробка форми статично: показ повідомлення і скидання
+function submitForm(e){
+  e.preventDefault();
+  const form = e.target;
+  // Тут можна додати виклик до бекенду або сервісів — наразі показуємо повідомлення
+  alert('Дякуємо! Повідомлення надіслано (демо). Ми звʼяжемося найближчим часом.');
+  form.reset();
+}
+```
+
+---
+
+### `README.md`
+```markdown
+# Котохата — статичний сайт для притулку (GitHub Pages)
+
+Це простий статичний веб-сайт для притулку «Котохата» (Київ). Репозиторій містить готові файли для розміщення на GitHub Pages.
+
+## Структура проекту
+```
+kotohata/
+├─ index.html
+├─ assets/
+│  ├─ style.css
+│  └─ scripts.js
+└─ README.md
+```
+
+## Як розгорнути на GitHub Pages
+1. Створи новий репозиторій на GitHub (наприклад: `kotohata`).
+2. Клонуй репозиторій локально або просто завантаж (Upload files) файли `index.html` та папку `assets` через веб-інтерфейс.
+3. Комітни зміни і запуш у гілку `main`.
+4. У налаштуваннях репозиторію (Settings → Pages) обери ветку `main` та папку `/ (root)` як джерело для GitHub Pages.
+5. Збережи — сайт стане доступним за адресою `https://<твоє_ім'я_користувача>.github.io/<repo>` (інколи зміни застосовуються через кілька хвилин).
+
+## Налаштування та оновлення контенту
+- Замініть прикладні фото на свої. Рекомендується зберігати їх у папці `assets/images/` і оновити `src` у `index.html`.
+- В полі «Пожертвувати» замініть заповнювачі реквізитів на дійсні дані.
+- Для реальної обробки форм підключіть бекенд або використайте сервіси типу Formspree / Netlify Forms / Google Forms.
+
+## Ліцензія
+Цей шаблон можна використовувати вільно. Додайте свою ліцензію при потребі.
+
+---
+
+Якщо потрібно — можу:
+- Згенерувати ZIP архів з файлами.
+- Додати реальні приклади карток тварин у форматі JSON та простий скрипт для завантаження з файлу.
+- Підготувати готовий репозиторій на GitHub (якщо даси дозвіл на створення/зв'язку).
+```
+
+---
+
+Готово — усі файли створені. Скопіюй їх у свій репозиторій на GitHub або скажи, якщо хочеш, щоб я згенерував ZIP-архів.
+
